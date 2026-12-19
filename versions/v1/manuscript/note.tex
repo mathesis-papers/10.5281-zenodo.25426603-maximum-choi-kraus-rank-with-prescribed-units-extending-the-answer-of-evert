@@ -1,0 +1,400 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Maximum Choi--Kraus rank with prescribed units: extending the answer of Evert, Jury and McCullough},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Jointly completely positive matrix products; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\title{Maximum Choi--Kraus rank with prescribed units\\
+\large Extending the answer of Evert, Jury and McCullough}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend Evert, Jury and McCullough's answer $n^3$ to both parts
+of Question~1 in arXiv:2607.13251v1 \cite[\S5.3, p.~22]{v1}
+(9 December 2026 revision, Example~5.14 \cite[pp.~21--22]{v2})
+by compressing the Choi matrix along the identity map.
+For jointly completely positive products on $M_n(\mathbb C)$ with
+prescribed left units, let $h_b$ be the largest rank of a positive
+semidefinite $H$ satisfying $\tr(HT)=b$ for each prescribed $T$.
+Existence is equivalent to feasibility for $b=1$, and the maximum
+Choi--Kraus rank is $h_1+(n^2-1)h_0$.
+Every indefinite Hermitian two-sided unit permits rank $n^3$
+even with a fully separable Choi matrix.
+A positive semidefinite two-sided unit must have rank one
+and gives maximum $1+n(n-1)^2$.
+\end{abstract}
+
+\section{How the unit restricts the rank}
+Write $M_n=M_n(\mathbb C)$, $n\ge1$. For a bilinear product
+$\Phi\colon M_n\times M_n\to M_n$, a left unit $T$ satisfies
+$\Phi(T,B)=B$ for all $B$. A two-sided unit also satisfies
+$\Phi(A,T)=A$ for all $A$. Evert, Jury and McCullough
+\cite[Question~1]{v1} asked for the maximum Choi--Kraus rank in
+each class. Their revised paper \cite[Examples~5.14--5.15]{v2}
+gives $n^3$ in both cases and $1+n^2(n-1)$ for a positive semidefinite
+left unit. Their construction for full rank uses a particular
+indefinite unit. We allow any indefinite Hermitian unit and reduce
+the one-sided problem, even for several specified matrices, to two
+systems of trace equations.
+
+Recall that $\Phi$ is \emph{jointly completely positive} (jcp) if for
+every $\ell\ge1$ and all positive semidefinite block matrices
+$[A_{ij}],[B_{st}]\in M_\ell(M_n)$, the matrix with blocks
+$\Phi(A_{ij},B_{st})$ indexed by $(i,s),(j,t)$ is positive semidefinite.
+With $E_{ij}=e_i e_j^*$ the standard matrix units, put
+\[
+ C_\Phi=[\Phi(E_{ij},E_{st})]_{(i,s),(j,t)}.
+\]
+The jcp condition is equivalent to $C_\Phi\succeq0$, or to a representation
+\begin{equation}\label{eq:k}
+ \Phi(A,B)=\sum_k V_k^*(A\otimes B)V_k,\qquad
+ V_k\colon\mathbb C^n\longrightarrow\mathbb C^n\otimes\mathbb C^n .
+\end{equation}
+The minimum number of terms is the Choi--Kraus rank
+\cite[Theorem~2.1 and Remark~2.2]{v2}.
+
+Indeed, taking both block matrices equal to $[E_{ij}]_{i,j}$,
+the outer product of $\sum_i e_i\otimes e_i$ with itself, gives
+$C_\Phi\succeq0$. Each term in \eqref{eq:k} contributes $w_kw_k^*$
+where $(w_k)_{isa}=\overline{(V_k)_{(i,s),a}}$. Conversely, factoring
+$C_\Phi$ this way recovers \eqref{eq:k} on matrix units and hence by
+bilinearity. Each amplification is a sum of congruences by
+$I_{\ell^2}\otimes V_k$ of the tensor product of the two positive
+block matrices after permuting factors. Thus the rank in question is
+$\rk C_\Phi=\dim\operatorname{span}\{V_k\}\le n^3$.
+
+\section{A family of left units}
+
+Let $\mathcal T\subset M_n$ be nonempty. We ask that \emph{every}
+$T\in\mathcal T$ be a left unit, allowing further units.
+For $b=0,1$ set
+\[
+ \mathcal H_b=\{H\in M_n:H\succeq0,\quad
+                 \tr(HT)=b\ \text{for all }T\in\mathcal T\}.
+\]
+When this set is nonempty write $h_b$ for its largest matrix rank.
+The two sets describe the component along the Choi vector of the
+identity map and the components perpendicular to it.
+
+\begin{theorem}\label{family}
+A jcp product with the prescribed left units exists exactly when
+$\mathcal H_1$ is nonempty. In that case its maximum Choi--Kraus rank is
+\[
+                         h_1+(n^2-1)h_0 .
+\]
+The same formula holds for prescribed right units.
+\end{theorem}
+
+\begin{proof}
+Put $\omega=\sum_i e_i\otimes e_i$ and choose an orthonormal basis
+$u_1,\ldots,u_{n^2}$ of the last two factors with $u_1=\omega/\sqrt n$.
+Write $C_\Phi=[C_{ij}]$ in blocks indexed by the first input.
+By testing the second input on matrix units, the left identities become
+\begin{equation}\label{slice}
+ \sum_{ij} T_{ij} C_{ij}=\omega\omega^*
+ \qquad (T\in\mathcal T).
+\end{equation}
+This is the block equation of \cite[Proposition~5.13]{v2}.
+The matrices $D_a=[u_a^* C_{ij} u_a]_{ij}$ are positive semidefinite
+compressions. Equation~\eqref{slice} gives
+$D_1^{\mathsf T}/n\in\mathcal H_1$ and
+$D_a^{\mathsf T}\in\mathcal H_0$ for $a>1$.
+The transpose accounts for the order of the indices in the trace.
+If $x\in\ker D_a$, then $x\otimes u_a$ has zero quadratic form for
+$C_\Phi$ and hence belongs to its kernel. These kernel subspaces are
+orthogonal, so $\rk C_\Phi\le\sum_a\rk D_a$.
+
+Conversely, take $H\in\mathcal H_1$ and $G\in\mathcal H_0$ of largest
+rank. The latter set always contains zero. With $P=u_1u_1^*$, the matrix
+\begin{equation}\label{build}
+ n H^{\mathsf T}\otimes P+G^{\mathsf T}\otimes(I_{n^2}-P)
+\end{equation}
+is positive semidefinite, satisfies \eqref{slice} and attains the bound
+by orthogonality of the two ranges. Interchanging the inputs permutes
+the first two Choi factors and gives the right-unit assertion.
+\end{proof}
+
+\begin{example}
+For $n\ge2$, prescribe $E_{11}$ and $E_{11}+\mathrm i E_{22}$ as
+left units. In $\mathcal H_b$ the first two diagonal entries must be
+$b,0$. A zero diagonal entry forces its row and column to vanish.
+Putting ones on the remaining diagonal and zeros off the diagonal
+therefore gives $h_1=n-1$ and $h_0=n-2$. The maximum is
+$1+(n-2)n^2$. The second unit alone forces the same constraints.
+\end{example}
+
+\begin{corollary}\label{full}
+For $n>1$ the family permits rank $n^3$ exactly when
+$\mathcal H_1\ne\varnothing$ and $\mathcal H_0$ contains a positive
+definite matrix. In this case a maximizer can have a fully separable
+Choi matrix, a sum of tensor products of three positive semidefinite
+matrices.
+\end{corollary}
+\begin{proof}
+Both ranks must equal $n$ by Theorem~\ref{family}. Conversely,
+for feasible $H$ and positive definite $G\in\mathcal H_0$, take
+$C=nH^{\mathsf T}\otimes P+tG^{\mathsf T}\otimes I_{n^2}$ for $t>0$.
+It satisfies \eqref{slice} and has full rank. Lemma~\ref{noise}
+below gives full separability for sufficiently large $t$.
+\end{proof}
+
+Wen and Kempf \cite[Theorem~1, p.~3]{wk} give a quantitative form
+of the next observation. Applied to $D+K/t$, their bound suffices
+for $t>\sqrt{2}\|K\|_F/\lambda_{\min}(D)$, with the Frobenius norm.
+We give an elementary decomposition.
+
+\begin{lemma}\label{noise}
+If $D$ is a tensor product of three positive definite matrices and
+$K$ is Hermitian of the same size, then $K+tD$ is positive definite
+and fully separable for all sufficiently large $t$.
+\end{lemma}
+\begin{proof}
+Expand $D^{-1/2}KD^{-1/2}$ in tensor products of Hermitian matrices
+of operator norm one. In each factor take a trace-orthogonal real
+basis of Hermitian matrices and rescale. The products are orthogonal
+and their number equals the real dimension of the Hermitian space.
+For any basis tensor $X\otimes Y\otimes Z$ and $\delta=\pm1$ we have
+\[
+ I+\delta X\otimes Y\otimes Z
+ =\frac14\sum_{\epsilon,\eta=\pm1}
+ (I+\epsilon X)\otimes(I+\eta Y)\otimes(I+\delta\epsilon\eta Z).
+\]
+All factors on the right are positive semidefinite.
+For each nonzero coefficient $c$, multiply by $|c|$ with
+$\delta=\operatorname{sgn}(c)$ and sum. Adding
+$(t-\sum |c|)I$ gives strict positivity for $t>\sum |c|$.
+Congruence by the product matrix $D^{1/2}$ preserves the decomposition.
+\end{proof}
+
+\section{A prescribed Hermitian unit}
+\begin{theorem}\label{thm}
+For fixed Hermitian $T\in M_n$, the maximum Choi--Kraus ranks of jcp
+products with the indicated unit are as follows. A dash means that no
+such product exists.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Condition on $T$ & Left unit & Two-sided unit\\
+\midrule
+Indefinite & $n^3$ & $n^3$\\
+Positive semidefinite, rank one & $1+(n-1)n^2$ & $1+n(n-1)^2$\\
+Positive semidefinite, rank $r>1$ & $r+(n-r)n^2$ & ---\\
+Negative semidefinite & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every two-sided unit is Hermitian. Right units give the same bounds
+as left units. In the indefinite case a commutative maximizer exists
+whose Choi matrix is a sum of tensor products of three positive
+semidefinite matrices.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:k}, $\Phi(A^*,B^*)=\Phi(A,B)^*$. Thus the adjoint of
+a two-sided unit is another one, and they coincide by evaluating
+$\Phi(T,T^*)$ in both ways. Swapping the inputs preserves rank and
+joint complete positivity by the tensor flip. If $T\preceq0$, then
+$\Phi(T,I)\preceq0$, ruling out a left unit.
+
+\paragraph{Indefinite units.} Suppose now that $T$ has eigenvalues of both signs. Example~5.14
+of \cite{v2} starts with a weighted Schur product having unit
+$J-I/2$, where $J$ is the all-ones matrix. For arbitrary $T$ we can
+start with a product satisfying the unit equations alone. Put
+\[
+ f(A)=\frac{\tr(TA)}{\tr(T^2)},\qquad
+ F(A,B)=f(A)B+f(B)A-f(A)f(B)T .
+\]
+Since $f(T)=1$, we have $F(T,B)=B=F(B,T)$. Also
+$F(A^*,B^*)=F(A,B)^*$, so $C_F$ is Hermitian.
+
+The next step uses a positive definite matrix orthogonal to $T$,
+as in the extension argument of Heinosaari et al.\
+\cite[Proposition~3 and Remark~4, pp.~12--14]{hjrw}.
+Write $T=T_+-T_-$ for its positive and negative parts and let $P_+$
+be the support projection of $T_+$. Then
+\[
+ G=\frac{\tr T_-}{\tr T_+}P_+ + I-P_+ \succ0,\qquad
+ g(A)=\tr(GA),\qquad g(T)=0 .
+\]
+For $t>0$ the commutative product
+$\Phi_t(A,B)=F(A,B)+t g(A)g(B)I$ keeps both unit identities. As
+$g(E_{ij})=G_{ji}$, we have
+\[
+ C_{\Phi_t}=C_F+tD,\qquad D=G^{\mathsf T}\otimes G^{\mathsf T}\otimes I\succ0 .
+\]
+Lemma~\ref{noise} gives full rank and full separability for large $t$.
+In particular this gives separability across the input--output partition
+of \cite[\S6]{v2} in all dimensions $n\ge2$, extending the existence
+example in \cite[Remark~6.6]{v2} without prescribing separable length.
+
+\paragraph{Positive semidefinite units.}
+Suppose $T\succeq0$ has rank $r\ge1$. Use an orthonormal eigenbasis
+in all three spaces, with $T=\sum_{i=1}^r d_i e_ie_i^*$ and $d_i>0$.
+This changes each $V_k$ to $(U\otimes U)^*V_kU$ for a unitary $U$,
+preserving the dimension of their span. Write
+$L_i(V)=(e_i^*\otimes I)V$ and $R_i(V)=(I\otimes e_i^*)V$.
+
+For the singleton $\{T\}$ we have $h_1=n$ by taking $I/\tr T$.
+A positive semidefinite $G$ satisfies $\tr(GT)=0$ exactly when it
+annihilates the first $r$ basis vectors, since each $d_iG_{ii}$ must
+vanish and a zero diagonal forces a zero row and column. Thus $h_0=n-r$.
+Theorem~\ref{family} gives $n+(n^2-1)(n-r)=r+(n-r)n^2$,
+extending \cite[Example~5.15]{v2}.
+
+To see what imposing a second identity costs, let $T$ be a left unit.
+Then
+\[
+ B=\sum_k\sum_{i=1}^r d_i L_i(V_k)^* B L_i(V_k).
+\]
+At $B=xx^*$ every summand has range in $\mathbb C x$, by testing
+against $x^\perp$. Thus each $L_i(V_k)^*$ for $i\le r$ preserves
+every line. Applying it to basis vectors and their pairwise sums
+shows that it is scalar, as in \cite[Lemma~5.10]{v2}.
+
+\paragraph{Both sides.}
+For a two-sided unit the same argument gives $R_i(V_k)\in\mathbb CI$
+for $i\le r$. Fix $V=V_k$, and write the two sets of scalars as
+$a_i,b_j$. Reading the shared row in two ways yields
+\[
+ a_i e_j^*= (e_i^*\otimes e_j^*) V=b_j e_i^*
+ \qquad(1\le i,j\le r).
+\]
+If $r>1$, choosing $j\ne i$ forces every $a_i$ to vanish for every
+$k$, contradicting the left identity. For $r=1$, we have $a_1=b_1$.
+Only this scalar and the $(n-1)^2$ rows indexed by $i,j>1$ are free.
+Hence the dimension is at most $1+n(n-1)^2$.
+
+To attain it take $d_1^{-1/2}W$, where
+\[
+ Wx=e_1\otimes x+x\otimes e_1-(e_1^*x)e_1\otimes e_1,
+\]
+and all $(e_i\otimes e_j)e_q^*$ with $i,j>1$ and $1\le q\le n$.
+Both first slices of $W$ equal $I$ and those of all the other
+coefficients vanish. This proves both identities and independence,
+which gives equality.
+\end{proof}
+
+\begin{corollary}\label{interval}
+For a fixed positive semidefinite unit in any feasible column of the
+table, every integer from one to the maximum occurs.
+\end{corollary}
+\begin{proof}
+For two sides keep the scaled $W$ and any subset of the other
+coefficients. For a left unit of rank $r$ start with
+$(m d_i)^{-1/2}e_i\otimes I$ for $1\le i\le m$, with $1\le m\le r$.
+Here $e_i\otimes I$ sends $x$ to $e_i\otimes x$.
+Each coefficient contributes $B/m$ at $(T,B)$. At $m=r$ one can
+append any subset of $(e_i\otimes e_j)e_q^*$ with $i>r$ and
+$1\le j,q\le n$. They contribute zero there. The distinct first
+slices and the matrix unit basis ensure independence. Swap inputs
+for a right unit.
+\end{proof}
+
+\begin{corollary}
+The maximum in each part of \cite[Question~1]{v1} is $n^3$.
+For $n>1$ a two-sided unit permits this rank exactly when it is
+Hermitian and indefinite.
+\end{corollary}
+\begin{proof}
+For $n>1$ take $T=\operatorname{diag}(1,-1,0,\ldots,0)$.
+The positive semidefinite two-sided bound falls short by
+$2n^2-n-1=(2n+1)(n-1)$. For $n=1$ ordinary scalar multiplication
+attains the upper bound.
+\end{proof}
+
+\begin{corollary}
+For $n>1$ a jcp product of rank $n^3$ with a two-sided unit has
+no positive semidefinite right unit.
+\end{corollary}
+\begin{proof}
+Any right unit $R$ equals the two-sided unit $T$, since
+$R=\Phi(T,R)=T$. Theorem~\ref{thm} forces $T$ to be indefinite.
+\end{proof}
+Thus an arbitrary right unit need not give the rank-one positive
+semidefinite unit in the scalar-slice criterion. See
+\cite[Remark~5.14, p.~21]{v1} and the qualification in
+\cite[Remark~5.12 and Example~5.8]{v2}.
+
+\section{A related question about projections}
+In Remark~4.4 of \cite[p.~14]{v1}, made precise in
+\cite[Remark~4.4, p.~15]{v2}, the authors ask when two families of
+projections have a greatest admissible choice. Fix a collection of
+jcp products on $M_n$. Call a pair of nonzero orthogonal projections
+$(L,R)$ admissible if every product in the collection satisfies
+\[
+ L\Phi(A,B)R=L\Phi(LAR,B)R\qquad(A,B\in M_n).
+\]
+Here each projection is self-adjoint and the two need not have
+orthogonal ranges. A pair of nonempty families is admissible if
+every cross pair is. Order the families by inclusion in each coordinate.
+
+\begin{corollary}\label{projections}
+A greatest pair exists exactly when each admissible $(L,R)$ makes
+both $(L,I)$ and $(I,R)$ admissible. If the collection contains a
+product of rank $n^3$, this is equivalent to $(I,I)$ being the sole
+admissible pair of projections.
+\end{corollary}
+\begin{proof}
+A greatest pair contains every admissible singleton pair, including
+$(I,I)$, proving necessity. Conversely, collect all occurring left
+and right projections separately. For any cross pair apply the
+$(L,I)$ identity, then the $(I,R)$ identity to $\Phi(LA,B)$.
+This gives admissibility and hence greatestness.
+
+For full rank, $C_\Phi\succ0$ implies $\Phi(xx^*,I)\succ0$ for $x\ne0$
+by compressing the first factor against $\bar x$ and summing over a
+basis of the second. If $L\ne I$, take $0\ne x\in\ker L$. The
+$(L,I)$ identity would force $L\Phi(xx^*,I)=0$, which is impossible.
+The same argument on the right applies to $(I,R)$.
+\end{proof}
+For example, $\Phi(A,B)=\tr(A)\tr(B)I$ has Choi matrix $I_{n^3}$.
+For $n>1$ the pair $(E_{11},E_{22})$ is admissible since both sides
+vanish, so no greatest pair exists.
+
+\paragraph{Formal scope.}
+The \href{https://github.com/the-omega-institute/trureturing/blob/8966ca5362ce5b03a16fa74689bb21c4de43cfd0/D5/S3/Quantum/Foundation/EvertJuryMcCulloughMaxChoiKrausRank.lean}{Lean declaration \texttt{result}}
+in \texttt{EvertJuryMcCulloughMaxChoiKrausRank} proves the two
+unrestricted maxima for every $n\ge1$ by a weighted Schur product
+with a trace term for $n\ge2$ and scalar multiplication for $n=1$.
+The family formula, the prescribed-unit results,
+the separability construction and the projection criterion have
+written proofs above.
+
+\begin{thebibliography}{9}
+\bibitem{v1} E. Evert, M. T. Jury and S. McCullough,
+\emph{Completely Positive Matrix Products}, 14 July 2026.
+\href{https://arxiv.org/pdf/2607.13251v1}{arXiv:2607.13251v1}.
+\bibitem{v2} E. Evert, M. T. Jury and S. McCullough,
+\emph{Completely Positive Matrix Products}, revised 9 December 2026.
+\href{https://arxiv.org/pdf/2607.13251v2}{arXiv:2607.13251v2}.
+\bibitem{hjrw} T. Heinosaari, M. A. Jivulescu, D. Reeb and M. M. Wolf,
+\emph{Extending quantum operations}, 22 October 2012.
+\href{https://arxiv.org/pdf/1205.0641v3}{arXiv:1205.0641v3}.
+\bibitem{wk} R. Y. Wen and A. Kempf,
+\emph{Separable Ball around any Full-Rank Multipartite Product State},
+9 June 2023.
+\href{https://arxiv.org/pdf/2305.05686v2}{arXiv:2305.05686v2}.
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

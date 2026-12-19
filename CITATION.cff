@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Maximum Choi–Kraus rank with prescribed units: Extending the answer of Evert, Jury and McCullough"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-19"
+version: "1"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/evert-jury-mccullough-2026-max-choi-kraus-rank?version=1"
+license: "CC-BY-4.0"
