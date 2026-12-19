@@ -5,13 +5,15 @@
 We extend Evert, Jury and McCullough’s answer n³ to both parts of Question 1 in arXiv:2607.13251v1 (§5.3, p. 22, answered in v2, Example 5.14, 9 December 2026) by compressing the Choi matrix along the identity map. For jointly completely positive products on M_n(C) with prescribed left units, let h_b be the largest rank of a positive semidefinite H satisfying tr(HT)=b for each prescribed T. Existence is equivalent to feasibility for b=1, and the maximum Choi–Kraus rank is h_1+(n²−1)h_0. Every indefinite Hermitian two-sided unit permits rank n³ even with a fully separable Choi matrix. A positive semidefinite two-sided unit must have rank one and gives maximum 1+n(n−1)².
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25426604](https://doi.org/10.5281/zenodo.25426604)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25426603](https://doi.org/10.5281/zenodo.25426603)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [evert-jury-mccullough-2026-max-choi-kraus-rank](https://mathesis-omega-research.apps.chrono-ai.fun/papers/evert-jury-mccullough-2026-max-choi-kraus-rank?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Maximum Choi–Kraus rank with prescribed units: Extending the answer of Evert, Jury and McCullough. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/evert-jury-mccullough-2026-max-choi-kraus-rank?version=1
+Haobo Ma, Wenlin Zhang (2026). Maximum Choi–Kraus rank with prescribed units: Extending the answer of Evert, Jury and McCullough. Mathesis, version 1. https://doi.org/10.5281/zenodo.25426604
 
 ## Statement progress
 
